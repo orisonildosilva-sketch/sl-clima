@@ -26,41 +26,51 @@ main{max-width:600px;margin:auto;padding:16px}.card{background:white;border:1px 
 <div class="hint">Esta quarta leitura é do AR que sai da condensadora — não é a temperatura da linha de sucção.</div></section>
 <section class="card"><h2>Mapa visual — pontos de medição</h2>
 <p class="hint">Referência ilustrativa para localizar as sondas no aparelho split. Os pontos de ar são medidos no fluxo; a sucção é medida por contato no tubo.</p>
-<svg class="diagram" viewBox="0 0 720 440" role="img" aria-label="Desenho de um ar-condicionado split com evaporadora interna, condensadora externa e cinco pontos de medição identificados">
-<defs><marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#1976c9" stroke-width="1.4"/></marker><marker id="arrOrange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#e87522" stroke-width="1.4"/></marker></defs>
-<rect x="18" y="18" width="330" height="390" rx="16" fill="#eef6fd"/><rect x="372" y="18" width="330" height="390" rx="16" fill="#fff5eb"/>
-<text x="183" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#125a9c">AMBIENTE INTERNO</text><text x="537" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#a94d0b">ÁREA EXTERNA</text>
-<!-- room ambient -->
-<circle cx="55" cy="103" r="17" fill="#fff" stroke="#1976c9" stroke-width="2"/><text x="55" y="109" text-anchor="middle" font-size="17" font-weight="700" fill="#125a9c">3</text><path d="M75 103 L126 103" stroke="#1976c9" stroke-width="2" stroke-dasharray="4 4"/>
-<text x="42" y="137" font-size="12" fill="#125a9c">Ambiente</text>
-<!-- indoor unit -->
-<rect x="115" y="76" width="190" height="68" rx="13" fill="#fff" stroke="#71869a" stroke-width="2"/><rect x="128" y="88" width="164" height="17" rx="5" fill="#dceaf5"/><path d="M130 122 Q210 132 290 122" fill="none" stroke="#71869a" stroke-width="4"/>
-<text x="210" y="69" text-anchor="middle" font-size="12" fill="#34495e">EVAPORADORA</text>
-<!-- return and supply -->
-<circle cx="290" cy="91" r="15" fill="#fff" stroke="#1976c9" stroke-width="2"/><text x="290" y="97" text-anchor="middle" font-size="15" font-weight="700" fill="#125a9c">1</text><path d="M307 91 L330 91" stroke="#1976c9" stroke-width="2" marker-end="url(#arrBlue)"/>
-<text x="205" y="165" text-anchor="middle" font-size="12" fill="#125a9c">Entrada de ar / retorno</text>
-<circle cx="210" cy="150" r="15" fill="#fff" stroke="#1976c9" stroke-width="2"/><text x="210" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#125a9c">2</text>
-<path d="M210 174 L210 222 M192 190 L210 222 L228 190" fill="none" stroke="#1976c9" stroke-width="2" marker-end="url(#arrBlue)"/>
-<text x="210" y="244" text-anchor="middle" font-size="12" fill="#125a9c">Ar frio saindo</text>
-<!-- pipe -->
-<path d="M305 129 C340 129 344 320 390 320 L475 320" fill="none" stroke="#e87522" stroke-width="11" stroke-linecap="round"/><path d="M305 139 C345 139 350 337 390 337 L475 337" fill="none" stroke="#8a9aaa" stroke-width="5" stroke-linecap="round"/>
-<text x="350" y="285" text-anchor="middle" font-size="11" fill="#a94d0b">Linhas frigorígenas</text>
-<!-- condenser -->
-<rect x="475" y="100" width="175" height="220" rx="14" fill="#fff" stroke="#8a725d" stroke-width="2"/><rect x="490" y="116" width="145" height="145" rx="8" fill="#f2eee9" stroke="#b6a18c"/><circle cx="562" cy="188" r="53" fill="#fff" stroke="#8a725d" stroke-width="2"/><circle cx="562" cy="188" r="9" fill="#8a725d"/><path d="M562 179 C533 147 527 179 553 187 C525 214 554 225 565 197 C594 226 610 199 572 187 C596 157 570 151 562 179" fill="#c7b8a8"/>
-<text x="562" y="89" text-anchor="middle" font-size="12" fill="#8a4b17">CONDENSADORA</text>
-<path d="M657 188 L690 188" stroke="#e87522" stroke-width="3" marker-end="url(#arrOrange)"/><circle cx="668" cy="148" r="15" fill="#fff" stroke="#e87522" stroke-width="2"/><text x="668" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#a94d0b">4</text><text x="560" y="284" text-anchor="middle" font-size="11" fill="#8a4b17">Ar quente expelido</text>
-<!-- suction probe -->
-<circle cx="455" cy="320" r="15" fill="#fff" stroke="#e87522" stroke-width="2"/><text x="455" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#a94d0b">5</text><path d="M455 301 L455 278" stroke="#e87522" stroke-width="2"/><text x="455" y="268" text-anchor="middle" font-size="11" fill="#a94d0b">Sonda de contato</text><text x="565" y="355" text-anchor="middle" font-size="12" fill="#a94d0b">Tubo grosso isolado</text>
-<text x="183" y="380" text-anchor="middle" font-size="11" fill="#65758a">1 e 2: medir o AR no fluxo</text><text x="537" y="380" text-anchor="middle" font-size="11" fill="#65758a">4: medir o AR na descarga do ventilador</text>
+<svg class="diagram" viewBox="0 0 720 540" role="img" aria-label="Ilustração didática de um termômetro digital de quatro sondas medindo o ar na entrada e saída do ar-condicionado, no cômodo e na saída da condensadora; sonda adicional de contato no tubo grosso">
+<defs>
+ <marker id="airArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#1684d8"/></marker>
+ <marker id="hotArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#e87522"/></marker>
+</defs>
+<rect x="10" y="10" width="700" height="285" rx="18" fill="#eef7ff" stroke="#c7dff2"/>
+<text x="28" y="40" font-size="18" font-weight="800" fill="#125a9c">1 • UNIDADE INTERNA — EVAPORADORA</text>
+<rect x="170" y="70" width="420" height="92" rx="22" fill="#fff" stroke="#8299ad" stroke-width="3"/>
+<rect x="188" y="88" width="384" height="22" rx="8" fill="#e3edf5"/>
+<path d="M195 139 Q380 157 565 139" fill="none" stroke="#71869a" stroke-width="7"/>
+<text x="380" y="63" text-anchor="middle" font-size="13" fill="#4d6479">AR-CONDICIONADO (VISTA DE FRENTE)</text>
+<path d="M235 174 C220 205 220 222 220 245 M380 174 C380 205 380 222 380 245 M525 174 C540 205 540 222 540 245" fill="none" stroke="#1684d8" stroke-width="5" marker-end="url(#airArrow)"/>
+<text x="380" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#125a9c">Ar frio saindo pelas aletas</text>
+<circle cx="150" cy="111" r="19" fill="#1976c9"/><text x="150" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">1</text>
+<path d="M150 111 L178 111" stroke="#1976c9" stroke-width="3"/>
+<text x="30" y="151" font-size="13" font-weight="700" fill="#125a9c">RETORNO</text><text x="30" y="169" font-size="12" fill="#34495e">Ponta da sonda</text><text x="30" y="185" font-size="12" fill="#34495e">na entrada de ar</text>
+<circle cx="615" cy="215" r="19" fill="#1976c9"/><text x="615" y="222" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">2</text>
+<text x="642" y="210" font-size="12" font-weight="700" fill="#125a9c">SAÍDA</text><text x="642" y="226" font-size="11" fill="#34495e">Sonda no</text><text x="642" y="241" font-size="11" fill="#34495e">jato de ar</text>
+<circle cx="90" cy="238" r="19" fill="#1976c9"/><text x="90" y="245" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>
+<text x="30" y="270" font-size="12" font-weight="700" fill="#125a9c">AMBIENTE</text>
+<path d="M110 238 L160 238" stroke="#1976c9" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="470" y="178" width="105" height="72" rx="10" fill="#fff" stroke="#1976c9" stroke-width="2"/>
+<text x="522" y="197" text-anchor="middle" font-size="10" font-weight="700" fill="#125a9c">SONDA NO AR</text><path d="M522 205 L522 231" stroke="#e87522" stroke-width="4" stroke-linecap="round"/><circle cx="522" cy="235" r="5" fill="#e87522"/>
+<rect x="10" y="310" width="700" height="218" rx="18" fill="#fff5eb" stroke="#f0d4bd"/>
+<text x="28" y="340" font-size="18" font-weight="800" fill="#a94d0b">2 • UNIDADE EXTERNA — CONDENSADORA</text>
+<rect x="70" y="365" width="205" height="128" rx="14" fill="#fff" stroke="#a98b70" stroke-width="3"/>
+<circle cx="173" cy="428" r="48" fill="#f3eee8" stroke="#a98b70" stroke-width="3"/>
+<circle cx="173" cy="428" r="8" fill="#a98b70"/>
+<path d="M173 420 C145 386 133 419 165 430 C138 461 169 474 177 438 C207 466 224 438 181 426 C207 394 180 390 173 420" fill="#c5b6a7"/>
+<path d="M285 428 L390 428" stroke="#e87522" stroke-width="5" marker-end="url(#hotArrow)"/>
+<circle cx="405" cy="428" r="19" fill="#e87522"/><text x="405" y="435" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">4</text>
+<text x="440" y="414" font-size="13" font-weight="700" fill="#a94d0b">AR QUENTE EXPELIDO</text><text x="440" y="433" font-size="12" fill="#34495e">Ponta da sonda no ar</text><text x="440" y="450" font-size="12" fill="#34495e">que sai pelo ventilador</text>
+<path d="M275 477 C340 500 375 490 420 475" fill="none" stroke="#68798a" stroke-width="10" stroke-linecap="round"/>
+<path d="M275 477 C340 500 375 490 420 475" fill="none" stroke="#dce4eb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="325" cy="490" r="18" fill="#a94d0b"/><text x="325" y="497" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">5</text>
+<text x="455" y="480" font-size="12" font-weight="700" fill="#a94d0b">OPCIONAL: TUBO GROSSO</text><text x="455" y="497" font-size="11" fill="#34495e">Sonda de contato presa ao cobre.</text>
 </svg>
 <div class="probe-key">
-<div><b>1 — Retorno:</b> entrada de ar da evaporadora, antes da serpentina.</div>
-<div><b>2 — Insuflamento:</b> saída de ar frio, na frente das aletas.</div>
-<div><b>3 — Ambiente:</b> no cômodo, longe do jato de ar e do sol.</div>
-<div><b>4 — Descarga da condensadora:</b> ar expelido pelo ventilador da unidade externa.</div>
-<div><b>5 — Sucção:</b> sonda de contato presa ao tubo de cobre mais grosso, normalmente isolado, próximo à condensadora. Esta leitura é da tubulação, não do ar, e não entra no Delta T atual.</div>
-</div>
-<p class="hint"><strong>Segurança:</strong> desenho esquemático, não representa a posição exata de todos os modelos. Não aproxime sondas das pás, partes elétricas ou superfícies quentes; não abra o circuito frigorígeno. Para medições de sucção, use sonda de contato adequada e mantenha o isolamento ao redor dela.</p></section>
+<div><b>Como usar o termômetro de 4 sondas:</b> ligue as sondas nos canais do aparelho. Deixe somente a pontinha metálica no fluxo de ar, sem encostar no plástico, na serpentina ou nas aletas.</div>
+<div><b>1 — Retorno:</b> coloque uma sonda na entrada de ar da evaporadora (normalmente na parte superior, depois do filtro).</div>
+<div><b>2 — Insuflamento:</b> coloque outra sonda na saída, na frente das aletas, onde o ar frio é soprado.</div>
+<div><b>3 — Ambiente:</b> coloque outra sonda no meio do cômodo, longe do jato de ar, do sol e de fontes de calor.</div>
+<div><b>4 — Condensadora:</b> coloque a quarta sonda no ar que sai pela frente do ventilador da unidade externa, sem aproximar das pás.</div>
+<div><b>5 — Tubo de sucção (opcional):</b> é outra medição, feita com sonda de contato presa ao tubo de cobre mais grosso. Não é temperatura do ar e não entra no Delta T.</div>
+</div><p class="hint"><strong>Segurança:</strong> desenho esquemático, não representa a posição exata de todos os modelos. Não aproxime sondas das pás, partes elétricas ou superfícies quentes; não abra o circuito frigorígeno. Para medições de sucção, use sonda de contato adequada e mantenha o isolamento ao redor dela.</p></section>
 <section class="card"><h2>Onde posicionar cada sonda?</h2>
 <div class="field"><strong>1. Retorno de ar — evaporadora (parte interna)</strong><p class="hint">Coloque a ponta da sonda na entrada de ar da evaporadora, geralmente na parte superior/frontal, depois do filtro e antes de o ar passar pela serpentina. Meça o ar que está sendo puxado do ambiente. Não encoste na serpentina.</p></div>
 <div class="field"><strong>2. Insuflamento — evaporadora (parte interna)</strong><p class="hint">Coloque a sonda na saída de ar frio, na frente das aletas por onde o aparelho sopra o ar para o cômodo. Deixe a ponta no fluxo de ar, sem tocar nas aletas ou na serpentina.</p></div>
