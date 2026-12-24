@@ -18,6 +18,11 @@ main{max-width:600px;margin:auto;padding:16px}.card{background:white;border:1px 
 </style></head><body>
 <header><div class="brand"><div class="logo">❄</div><div><h1>SL Clima</h1><p>Medição técnica de ar-condicionado • Sem Limite</p></div></div></header>
 <main>
+<section class="card"><h2>Resultado</h2><div class="result pending" id="delta-result"><small>DELTA T (RETORNO − INSUFLAMENTO)</small><div class="big" id="delta">— °C</div><div class="status" id="status">Informe retorno e insuflamento</div></div>
+<div class="probe-key" id="live-readings" style="margin-top:12px">
+<div><b>Retorno:</b> <span id="v-ret">—</span></div><div><b>Insuflamento:</b> <span id="v-sai">—</span></div><div><b>Ambiente:</b> <span id="v-amb">—</span></div><div><b>Descarga da condensadora:</b> <span id="v-ext">—</span></div><div><b>Linha de sucção (sensor 5):</b> <span id="v-suc">—</span></div></div>
+<p class="hint">A faixa de 8 a 12 °C é apenas uma referência geral. O resultado varia conforme umidade, vazão, carga térmica e fabricante; não diagnostica falta de refrigerante sozinho.</p>
+<div class="actions"><button class="primary" id="save">Salvar medição</button><button class="secondary" id="clear">Limpar campos</button></div></section>
 <section class="card"><h2>Temperaturas medidas — Penta 5 sensores (°C)</h2>
 <div class="field"><label for="ret">1. Ar de retorno – entrada da evaporadora</label><input id="ret" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 27,0"></div>
 <div class="field"><label for="sai">2. Ar de insuflamento – saída da evaporadora</label><input id="sai" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 12,0"></div>
@@ -96,11 +101,7 @@ main{max-width:600px;margin:auto;padding:16px}.card{background:white;border:1px 
 <div class="reference" id="gas-reference"></div>
 <div class="grid2"><div class="field"><label for="lowpsi">Baixa pressão (PSI)</label><input id="lowpsi" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 62"></div><div class="field"><label for="highpsi">Alta pressão (PSI)</label><input id="highpsi" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 230"></div></div>
 <div class="pressure-result" id="pressure-status">Selecione o gás e informe as pressões medidas.</div>
-<p class="hint">A pressão varia com temperatura externa, carga térmica, rotação do compressor, vazão de ar e projeto do aparelho. Não complete nem retire refrigerante apenas para atingir estes números.</p></section><section class="card"><h2>Resultado</h2><div class="result pending" id="delta-result"><small>DELTA T (RETORNO − INSUFLAMENTO)</small><div class="big" id="delta">— °C</div><div class="status" id="status">Informe retorno e insuflamento</div></div>
-<div class="probe-key" id="live-readings" style="margin-top:12px">
-<div><b>Retorno:</b> <span id="v-ret">—</span></div><div><b>Insuflamento:</b> <span id="v-sai">—</span></div><div><b>Ambiente:</b> <span id="v-amb">—</span></div><div><b>Descarga da condensadora:</b> <span id="v-ext">—</span></div><div><b>Linha de sucção (sensor 5):</b> <span id="v-suc">—</span></div></div>
-<p class="hint">A faixa de 8 a 12 °C é apenas uma referência geral. O resultado varia conforme umidade, vazão, carga térmica e fabricante; não diagnostica falta de refrigerante sozinho.</p>
-<div class="actions"><button class="primary" id="save">Salvar medição</button><button class="secondary" id="clear">Limpar campos</button></div></section>
+<p class="hint">A pressão varia com temperatura externa, carga térmica, rotação do compressor, vazão de ar e projeto do aparelho. Não complete nem retire refrigerante apenas para atingir estes números.</p></section>
 <section class="card"><h2>Histórico neste iPhone</h2><div id="history" class="empty">Nenhuma medição salva.</div><button class="secondary" id="export" style="width:100%;margin-top:10px">Exportar histórico (CSV)</button></section>
 </main><footer>SL Clima • Os dados ficam armazenados neste aparelho. Faça exportações periódicas para manter uma cópia.</footer>
 <script>
