@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#125a9c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SL Clima">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SL Clima – Teste Rápido</title>
+<style>
+:root{--blue:#125a9c;--blue2:#1976c9;--bg:#f2f6fb;--ink:#172536;--muted:#65758a;--line:#dce5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:linear-gradient(135deg,#0d477c,#1976c9);color:white;padding:22px 20px 26px;border-radius:0 0 24px 24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:27px;font-weight:800}h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:#dceeff;font-size:13px}
+main{max-width:600px;margin:auto;padding:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #163b5c0a}h2{font-size:16px;margin:0 0 14px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}input{width:100%;border:1px solid #cbd8e5;border-radius:12px;padding:14px;font-size:18px;color:var(--ink);background:#fbfdff;outline:none}input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #1976c91a}.hint{font-size:11px;color:var(--muted);margin-top:5px}.result{background:#edf7ff;border:1px solid #cce5fb;border-radius:15px;padding:16px;text-align:center}.result small{color:var(--muted);font-weight:700;letter-spacing:.06em}.big{font-size:38px;font-weight:800;color:var(--blue);margin:4px}.status{font-weight:700;font-size:14px;margin-top:4px}button{border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white;width:100%}.secondary{background:#e9f1f8;color:var(--blue)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.entry{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.entry:last-child{border:0}.entry strong{display:block;font-size:14px}.muted{color:var(--muted)}.empty{font-size:13px;color:var(--muted);text-align:center;padding:12px}footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 16px 20px}
+</style></head><body>
+<header><div class="brand"><div class="logo">❄</div><div><h1>SL Clima</h1><p>Teste rápido de rendimento • Sem Limite</p></div></div></header>
+<main>
+<section class="card"><h2>Temperaturas medidas (°C)</h2>
+<div class="field"><label for="ret">1. Ar de retorno – entrada da evaporadora</label><input id="ret" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 27,0"></div>
+<div class="field"><label for="sai">2. Ar de insuflamento – saída da evaporadora</label><input id="sai" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 12,0"></div>
+<div class="field"><label for="amb">3. Temperatura do ambiente</label><input id="amb" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 27,0"></div>
+<div class="field"><label for="ext">4. Ar expelido pela condensadora</label><input id="ext" type="number" inputmode="decimal" step="0.1" placeholder="Ex.: 35,0"></div>
+<div class="hint">Use as sondas no fluxo de ar, sem encostar nas serpentinas ou partes móveis.</div></section>
+<section class="card"><h2>Resultado</h2><div class="result"><small>DELTA T (RETORNO − INSUFLAMENTO)</small><div class="big" id="delta">— °C</div><div class="status" id="status">Informe retorno e insuflamento</div></div>
+<p class="hint">A faixa de 8 a 12 °C é apenas uma referência geral. O resultado varia conforme umidade, vazão, carga térmica e fabricante; não diagnostica falta de refrigerante sozinho.</p>
+<div class="actions"><button class="primary" id="save">Salvar medição</button><button class="secondary" id="clear">Limpar campos</button></div></section>
+<section class="card"><h2>Histórico neste iPhone</h2><div id="history" class="empty">Nenhuma medição salva.</div><button class="secondary" id="export" style="width:100%;margin-top:10px">Exportar histórico (CSV)</button></section>
+</main><footer>SL Clima • Os dados ficam armazenados neste aparelho. Faça exportações periódicas para manter uma cópia.</footer>
+<script>
+const ids=['ret','sai','amb','ext'],el=id=>document.getElementById(id),num=id=>{const v=el(id).value.trim().replace(',','.');return v===''?null:Number(v)};
+function calc(){const a=num('ret'),b=num('sai');if(a===null||b===null||!Number.isFinite(a)||!Number.isFinite(b)){el('delta').textContent='— °C';el('status').textContent='Informe retorno e insuflamento';return null}const d=Math.round((a-b)*10)/10;el('delta').textContent=d.toFixed(1)+' °C';el('status').textContent=d<8?'Diferença abaixo da referência comum':d<=12?'Dentro da faixa de referência comum':'Diferença acima da referência comum';return d}
+ids.forEach(id=>el(id).addEventListener('input',calc));
+function records(){try{return JSON.parse(localStorage.getItem('slclima-history')||'[]')}catch(e){return []}}
+function render(){const data=records(),box=el('history');if(!data.length){box.className='empty';box.textContent='Nenhuma medição salva.';return}box.className='';box.innerHTML='';data.slice().reverse().forEach(x=>{const d=document.createElement('div');d.className='entry';const strong=document.createElement('strong');strong.textContent=x.date+' • Delta T: '+Number(x.delta).toFixed(1)+' °C';const span=document.createElement('span');span.className='muted';span.textContent='Retorno '+x.ret+' °C | Saída '+x.sai+' °C | Ambiente '+(x.amb??'—')+' °C | Condensadora '+(x.ext??'—')+' °C';d.append(strong,span);box.appendChild(d)})}
+el('save').addEventListener('click',()=>{const d=calc(),a=num('ret'),b=num('sai');if(d===null){alert('Informe valores válidos de retorno e insuflamento.');return}const item={date:new Date().toLocaleString('pt-BR'),ret:a,sai:b,amb:num('amb'),ext:num('ext'),delta:d};const data=records();data.push(item);localStorage.setItem('slclima-history',JSON.stringify(data));render();alert('Medição salva neste iPhone.')});
+el('clear').addEventListener('click',()=>{ids.forEach(id=>el(id).value='');calc()});
+el('export').addEventListener('click',()=>{const data=records();if(!data.length){alert('Não há medições para exportar.');return}const rows=[['Data','Retorno °C','Insuflamento °C','Ambiente °C','Condensadora °C','Delta T °C'],...data.map(x=>[x.date,x.ret,x.sai,x.amb??'',x.ext??'',x.delta])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='historico-sl-clima.csv';a.click();URL.revokeObjectURL(url)});
+render();if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
