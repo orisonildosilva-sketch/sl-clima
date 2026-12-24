@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+<title id="t">SL Clima Ar-Condicionado</title><desc id="d">Marca SL Clima nas cores azul e laranja com floco de neve e aparelho de ar-condicionado.</desc>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28a8ff"/><stop offset=".48" stop-color="#0755a8"/><stop offset="1" stop-color="#001d55"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb21b"/><stop offset="1" stop-color="#f04b00"/></linearGradient>
+ <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecff"/></linearGradient>
+</defs>
+<g transform="translate(18 25)">
+ <rect x="5" y="5" width="245" height="245" rx="55" fill="url(#blue)" stroke="#fff" stroke-width="8"/>
+ <path d="M35 92 Q100 15 160 72 Q202 112 235 83 L235 153 Q170 211 112 160 Q69 123 35 163Z" fill="url(#orange)" stroke="#fff" stroke-width="9"/>
+ <path d="M168 27v62m-30-31 60 0m-51-21 42 42m0-42-42 42" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+ <path d="M168 20v-8m0 78v8m-38-38h-8m84 0h8m-73-27-7-7m68 68 7 7m0-68-7 7m-68 68-7 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(286 34)">
+ <rect x="345" y="0" width="235" height="105" rx="28" fill="url(#white)" stroke="#0755a8" stroke-width="8"/>
+ <path d="M370 67h185" stroke="#058de2" stroke-width="12" stroke-linecap="round"/>
+ <path d="M405 91q-10 35-35 48m95-48q-4 35-24 48m80-48q3 35 22 48" fill="none" stroke="#0798e8" stroke-width="9" stroke-linecap="round"/>
+ <path d="M552 17v34" stroke="#ff6900" stroke-width="15" stroke-linecap="round"/>
+ <text x="0" y="206" font-family="Arial,sans-serif" font-size="112" font-weight="900" font-style="italic" letter-spacing="-5" fill="#06265a" stroke="#fff" stroke-width="4" paint-order="stroke">SL CLIMA</text>
+ <path d="M6 222h310" stroke="#ff6900" stroke-width="9"/>
+ <text x="324" y="244" font-family="Arial,sans-serif" font-size="43" font-weight="900" font-style="italic" letter-spacing="1" fill="#f45a00">AR-CONDICIONADO</text>
+</g></svg>
